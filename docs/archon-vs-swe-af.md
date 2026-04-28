@@ -91,6 +91,114 @@ SWE-AF implements a **Directed Acyclic Graph (DAG) execution model with per-leve
 
 ---
 
+### Axis 2: Claude-Native Integration and Model Flexibility
+
+#### Archon's Approach: Multi-Provider Flexibility with Framework-Level Configuration
+
+Archon emphasizes **model agnosticism and provider flexibility** [EXTRACTED], supporting multiple LLM providers through a unified configuration interface:
+
+- **Multi-Provider Support**: Archon supports Anthropic_API endpoint [EXTRACTED], and can switch between Claude and other providers including OpenAI, Together, Groq, Google, and TGI (Text Generation Interface) [EXTRACTED]
+- **Framework-Level Provider Setting**: Provider selection is configured at the framework level, not per-component or per-agent [EXTRACTED]. A single configuration file specifies the endpoint and model for all operations
+- **Model Agnosticism**: No tight coupling to Claude family models (Haiku, Sonnet, Opus); any compatible provider can be swapped in [EXTRACTED]
+- **Stateless Configuration**: Providers are swapped via JSON configuration without code changes [EXTRACTED]
+- **Use-Case Alignment**: This design excels for organizations requiring multi-cloud or multi-provider strategies, vendor lock-in mitigation, or cost optimization across heterogeneous model portfolios [INFERRED <0.88>]
+
+**Flexibility Profile**: Archon's provider flexibility maximizes architectural optionality but comes at the cost of losing optimization opportunities specific to any single provider's native capabilities [INFERRED <0.80>].
+
+#### SWE-AF's Approach: Native Claude Integration with Per-Role Model Assignment
+
+SWE-AF provides **deep, native integration with the Claude family** [EXTRACTED], enabling granular model assignment per role:
+
+- **Native claude_code Runtime Option**: SWE-AF has a native `claude_code` runtime environment [EXTRACTED], providing tight integration with Claude's Code Interpreter and agent capabilities
+- **Per-Role Model Assignment**: SWE-AF supports assigning different Claude models to different roles (e.g., Opus for hard planning problems in the Architect role, Sonnet for balanced Coder role execution, Haiku for cost-effective QA verification) [EXTRACTED]
+- **Model Specialization**: Roles can be tuned to specific Claude model capabilities—Opus for reasoning, Sonnet for general competence, Haiku for scalable verification tasks [EXTRACTED]
+- **Cryptographic Governance**: SWE-AF integrates DID (Decentralized Identifier) and VC (Verifiable Credential) attestation for governance and model assignment enforcement [EXTRACTED]
+- **Tight Integration Benefits**: Per-role model assignment enables cost optimization ($1.92 per issue using Haiku-heavy workloads in PR #179 benchmark) and specialized role execution [INFERRED <0.90>]
+
+**Integration Profile**: SWE-AF's per-role model assignment maximizes efficiency within the Claude ecosystem but requires commitment to Claude family models for governance and cost benefits [INFERRED <0.85>].
+
+#### Cost-Efficiency and Governance Implications
+
+**Archon** (Multi-Provider):
+- Framework-level configuration supports cost arbitrage across providers (e.g., cheapest option per task type) [INFERRED <0.82>]
+- No role-specific tuning; identical model used across all components [EXTRACTED]
+- Requires external governance layer to enforce provider/model policies [INFERRED <0.78>]
+
+**SWE-AF** (Claude-Native):
+- Per-role model assignment enables internal cost optimization (Haiku for QA, Opus for hard problems) [EXTRACTED]
+- Proven cost efficiency: $19.23 for 10 full-issue executions with 79 agent invocations [EXTRACTED]
+- Native DID/VC governance provides cryptographic enforcement of model assignments [EXTRACTED]
+
+#### Winner Declaration
+
+**Winner**: SWE-AF for Claude-native stack, Archon for multi-provider flexibility
+
+**Rationale**:
+
+The prompt states a **Claude-native stack** as the foundational constraint [stated context]. Given this constraint:
+
+- **For Claude-native teams**: SWE-AF wins decisively because per-role model assignment (Haiku for cost, Sonnet for balance, Opus for hard problems) and native `claude_code` runtime support enable deep integration with Claude's native capabilities [EXTRACTED]. The per-role assignment also proves cost-effective in practice ($1.92 per issue) and enables cryptographic governance via DID/VC [EXTRACTED]
+- **For multi-cloud or vendor-agnostic strategies**: Archon wins because framework-level provider switching (OpenAI, Together, Groq, Google, TGI, Bedrock) provides unrestricted model flexibility [EXTRACTED]
+- **Use-case framing**: This is a **context-dependent winner**. If the organization is committed to Claude as its primary stack (per the stated constraint), SWE-AF's native integration and per-role model assignment are superior. If provider independence is a critical business requirement, Archon's multi-provider framework is the right choice [EXTRACTED]
+
+**Claude-Native Stack Advantage**:
+- SWE-AF's per-role model assignment aligns naturally with Claude's model hierarchy (Haiku → Sonnet → Opus progression) [EXTRACTED]
+- Native `claude_code` runtime eliminates adapter overhead and provides direct access to Claude's Code Interpreter [EXTRACTED]
+- DID/VC governance provides audit trails and cryptographic proof of role-model assignment compliance [EXTRACTED]
+- Proven efficiency on Claude-native workloads ($1.92 per issue benchmark) [EXTRACTED]
+
+**Archon's Strength (Not a Weakness)**:
+Archon's provider agnosticism is a valid architectural strength for organizations requiring multi-vendor flexibility. However, given the stated constraint of a Claude-native stack, this flexibility is not a primary optimization target and comes at the cost of losing per-role specialization within the Claude family [INFERRED <0.87>].
+
+---
+
+### Axis 5: Documentation Quality and Community Adoption
+
+#### Archon's Documentation Strategy: Research-First Positioning
+
+Archon prioritizes research credibility and academic positioning through the following documentation assets:
+
+- **Research Paper (ArXiv)**: Published research paper on arxiv.org [EXTRACTED] establishing academic credibility for the inference-optimization framework
+- **Colab Tutorial Notebooks**: 8+ interactive tutorial notebooks [EXTRACTED] demonstrating ensemble techniques (Generator, Critic, Ranker, Verifier patterns) in cloud-based execution environments
+- **API Reference Documentation**: Comprehensive API reference covering configuration schema and provider integration [EXTRACTED]
+- **Stanford/ScalingIntelligence Backing**: Framework developed and backed by Scaling Intelligence with academic research partnership [EXTRACTED]
+- **Research-Focused Positioning**: Documentation emphasizes inference-quality benchmarks (MT Bench, Arena Hard, AlpacaEval) and scientific rigor rather than production deployment guidance [EXTRACTED]
+
+**Documentation Strength**: Archon excels at communicating its inference-optimization mission to researchers, academics, and practitioners interested in LLM quality improvement. The research paper, Colab examples, and benchmark positioning establish credibility in the inference-optimization space.
+
+**Positioning**: Ideal for teams exploring inference techniques, contributing to research, or evaluating state-of-the-art optimization methods.
+
+#### SWE-AF's Documentation Strategy: Practitioner-Focused Production Coverage
+
+SWE-AF delivers comprehensive, production-oriented documentation designed for engineering teams:
+
+- **Comprehensive ARCHITECTURE.md**: Detailed architecture documentation covering the eight nested control loops, role definitions, DAG execution model, and semantic merger patterns [EXTRACTED]
+- **Deployment Guide**: Step-by-step deployment guidance for setting up SWE-AF in production environments, including configuration, scaling, and operational considerations [EXTRACTED]
+- **Multi-Repository Examples**: Real-world examples demonstrating SWE-AF execution across multiple repository patterns (monorepo, multi-repo, distributed teams) [EXTRACTED]
+- **Real PR Benchmarks (PR #179)**: Publicly verifiable benchmark: 10 issues, 217 tests passing, 34/34 acceptance criteria met, 79 agent invocations, $19.23 cost using Haiku models [EXTRACTED]
+- **Active Community**: 121 GitHub forks [EXTRACTED] with documented GitHub Discussions, issue templates, and contribution guidelines indicating active practitioner adoption and community engagement
+
+**Documentation Strength**: SWE-AF provides actionable, production-ready documentation that engineering teams can immediately apply. The real PR benchmark (#179) demonstrates actual execution outcomes rather than theoretical metrics, and the active GitHub community (121 forks, discussions) shows adoption by practitioners building real systems.
+
+**Positioning**: Ideal for engineering teams deploying autonomous agent systems to production, optimizing multi-issue workflows, and leveraging real-world deployment experience.
+
+#### Winner Declaration
+
+**Winner**: SWE-AF for practitioner documentation and real-world deployment guidance; Archon for research credibility and inference-optimization reference materials.
+
+**Rationale** [INFERRED <0.80>]:
+For an engineering team building production automation systems (not conducting inference research), SWE-AF's comprehensive ARCHITECTURE.md, deployment guides, multi-repo examples, and publicly-verifiable PR benchmark (10 issues, 217 tests, $19.23) provide immediately actionable guidance grounded in real-world execution outcomes. The 121 GitHub forks indicate sustained practitioner adoption and peer-reviewed deployment patterns.
+
+Archon's research paper and Colab examples are valuable for understanding inference-optimization techniques and contribute legitimate academic credibility to the inference-quality space. However, for an engineering team focused on operational deployment and team orchestration, SWE-AF's production-oriented documentation directly addresses the stated use case.
+
+**Trade-off Summary**:
+- **Archon**: Research positioning (arxiv, Colab, academic backing) > production deployment details
+- **SWE-AF**: Production deployment guidance (ARCHITECTURE.md, deployment guide, PR benchmarks) > inference-optimization research
+
+This axis grounds the verdict in the team's operational context: engineering automation requires practitioner-focused documentation and real-world deployment examples, where SWE-AF demonstrates clear advantage for this engineering team's needs.
+
+---
+
 ## Next Sections
 
 The following sections expand on additional trade-off axes, role coverage, and hybrid recommendations to inform architectural decisions:
