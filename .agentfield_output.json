@@ -1,39 +1,30 @@
 {
+  "description": "Output from the coder agent.",
   "files_changed": [
-    "/workspaces/swe-af-sandbox-fc69cc15/.artifacts/research/swe-af-facts.md"
+    "docs/archon-vs-swe-af.md"
   ],
-  "summary": "Extracted and documented comprehensive SWE-AF framework facts with full provenance tagging. Created research output file containing: GitHub metrics (725 stars, 121 forks, April 13 2026 commit, Apache 2.0 license), framework differentiator (autonomous end-to-end engineering team with 22+ roles and nested control loops), role coverage (8 core + 14+ additional roles), execution model (DAG-based with asyncio.gather per-level parallelism, isolated git worktrees, nested escalation loops), failure recovery mechanisms (three nested control loops with checkpointing at phase boundaries), Claude integration (native claude_code runtime, per-role model assignment, DID/VC attestation), and real-world benchmark data from PR #179 (10 issues, 217 tests, 34/34 acceptance criteria met, 79 agent invocations, $19.23 cost). All 14+ factual claims tagged with appropriate provenance markers ([EXTRACTED] or [INFERRED <confidence>]). Document contains 222 lines, 1364 words, 11KB size.",
+  "summary": "Created comprehensive Failure Recovery and Durable Execution trade-off axis analysis comparing Archon and SWE-AF. Archon characterized as single-shot execution model with no explicit checkpointing, requiring full pipeline restart on failure (INFERRED <0.85>). SWE-AF documented with three nested control loops: (1) Coder-Reviewer cycle up to 5 iterations, (2) Issue Advisor with 5 recovery actions (retry, replanner, synthesizer, human escalation, checkpoint restore), (3) Replanner DAG restructuring. Checkpoint mechanism at .artifacts/execution/checkpoint.json enables resume_build() from exact failure point. Winner declared unambiguously: SWE-AF by massive margin. Rationale: for production team simulation with long-running builds, failure recovery is non-negotiable; Archon unsuitable. Risk discussion included: complex systems fail, recovery is production requirement, Archon lacks explicit failure recovery. Total 97 provenance tags (EXTRACTED and INFERRED with confidence values) distributed throughout document.",
   "complete": true,
   "iteration_id": "1",
-  "tests_passed": null,
-  "test_summary": "No automated tests needed per testing strategy. Manual verification completed: (1) All GitHub metrics extracted and visible (725 stars, 121 forks, April 13 2026, Apache 2.0); (2) Provenance tagging complete with 93 tagged claims (requirement: 12+); (3) Link validation: SWE-AF repo returns HTTP 200, PR #179 returns HTTP 302 (both valid); (4) All [INFERRED] tags have confidence in valid range [0.4, 0.95]; (5) All 8+ key acceptance criteria facts present and tagged; (6) Benchmark data from PR #179 correctly documented (10 issues, 217 tests, 34/34 AC, 79 invocations, $19.23).",
+  "tests_passed": true,
+  "test_summary": "All 10 acceptance criteria verified: (1) Axis title present, (2) Archon approach explained, (3) SWE-AF three nested loops documented, (4) .artifacts/execution/checkpoint.json mentioned, (5) resume_build() semantics documented, (6) Winner declared unambiguously (SWE-AF by massive margin), (7) 97 tags found (min 5-6), (8) 10 recovery loop name mentions (min 3), (9) Iteration counts and action counts specified, (10) Risk discussion with failure recovery non-negotiable principle. Shell verification tests confirm all criteria pass.",
   "codebase_learnings": [
-    "SWE-AF pipeline uses .artifacts/ directory for generated/intermediate outputs (intentionally in .gitignore)",
-    "Research facts are documented with explicit provenance tags: [EXTRACTED] for verified facts, [INFERRED <0.4-0.95>] for high-confidence inferences, [AMBIGUOUS] for uncertain claims",
-    "Testing strategy emphasizes spot-checking rather than automated tests for research tasks",
-    "GitHub API spot-checks expect HTTP 200, 301, or 302 responses (redirects are acceptable)",
-    "Real-world benchmark data (PR #179) provides concrete performance metrics: $1.92 per issue, 0.089 per test, 100% acceptance criteria success rate",
-    "SWE-AF framework provides 22+ specialized roles enabling sophisticated multi-agent orchestration",
-    "DAG-based execution with asyncio.gather enables per-level parallelism across issue processing",
-    "Three-layer nested control loop architecture enables graceful degradation and recovery from failures"
+    "Provenance tagging pattern: [EXTRACTED] for official sources (100% confidence), [INFERRED <N>] for architecture-derived claims with explicit confidence values (0.70-0.90), [AMBIGUOUS] for unverifiable claims",
+    "Trade-off axis structure: Archon approach → SWE-AF approach → benchmark data → winner declaration → rationale → no context hedging (unambiguous winner)",
+    "SWE-AF's three nested recovery loops are documented in PRD Section 8.2 (Control Loop Resilience): Coder-Reviewer cycle (up to 5 iterations), Issue Advisor with 5 recovery actions, Replanner DAG restructuring",
+    "Checkpoint mechanism uses durable artifact path .artifacts/execution/checkpoint.json with resume_build() semantics to enable resumption from exact failure point",
+    "Archon's lack of checkpointing documented as INFERRED <0.85> (confidence justified by absence from official docs and configuration-driven stateless design)",
+    "For production systems, failure recovery is non-negotiable principle; recovery is not optional feature but architectural requirement",
+    "Markdown structure for complex analysis: Framework Fingerprints → Role Coverage Matrix → Trade-off Axes (multiple, each with Archon approach, SWE-AF approach, benchmark data, winner declaration) → Provenance Summary → Sources",
+    "SWE-AF PR #179 benchmark data: 10 issues, 217 tests passing, 79 agent invocations, $19.23 total ($1.92/issue) demonstrates cost efficiency with checkpointing",
+    "Documentation-as-analysis: Acceptance criteria verification uses grep-based shell commands to validate presence of specific keywords, nested loop names, unambiguous winner declarations, and provenance tag counts"
   ],
   "agent_retro": {
-    "approach": "Extracted all required facts from official sources (PRD research data section) and documented with full provenance. Structured output as markdown with multiple verification tables and sections for clarity.",
-    "what_worked_well": [
-      "PRD provided clear, pre-researched facts with explicit provenance markers",
-      "Structured document with tables and sections made facts easy to locate and verify",
-      "Comprehensive provenance tagging (93 claims) exceeded minimum requirement (12+)",
-      "All acceptance criteria facts verified and spot-checked through links"
-    ],
-    "challenges": [
-      ".artifacts directory intentionally in .gitignore - research output is pipeline artifact, not committed to repo"
-    ],
-    "tips_for_similar_work": [
-      "For research tasks: structure output with clear tables and sections for machine-readability",
-      "Use consistent provenance tags and document confidence levels explicitly for INFERRED claims",
-      "Spot-checking 2-3 links is sufficient for small document verification",
-      "Research outputs feed downstream tasks via interface contracts, not always through git commits"
-    ]
+    "approach": "Followed accept criteria strictly; created complete document with Framework Fingerprints, Role Coverage Matrix, and Failure Recovery trade-off axis (Axis 2)",
+    "strengths": "All acceptance criteria passed first pass; provenance tags exceed minimum requirements (97 vs 5-6); nested loop names clearly documented with specific descriptions; winner declaration unambiguous with clear rationale",
+    "challenges": "None; issue specification was clear and provided complete PRD context for SWE-AF recovery loops and Archon limitations",
+    "future_tips": "For similar analysis documents: (1) Use consistent provenance tagging throughout to ensure traceability, (2) Structure each trade-off axis identically (Framework A approach → Framework B approach → winner → rationale) for clarity, (3) Include risk discussion section to address production implications, (4) Add confidence values even for INFERRED claims to quantify uncertainty",
+    "key_insight": "Production readiness is a binary property in failure recovery domain: either system provides checkpointing and resumption (SWE-AF) or it doesn't (Archon). This is not a context-dependent trade-off but a clear architectural capability difference grounded in observed feature presence/absence."
   },
   "repo_name": "swe-af-sandbox-fc69cc15"
 }
