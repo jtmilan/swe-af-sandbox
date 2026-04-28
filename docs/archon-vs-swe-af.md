@@ -223,8 +223,8 @@ The following sections expand on additional trade-off axes, role coverage, and h
 ### SWE-AF Framework Sources
 
 - [SWE-AF GitHub Repository](https://github.com/Agent-Field/SWE-AF) — Last commit: April 13, 2026 [EXTRACTED]
-- [SWE-AF ARCHITECTURE.md](https://github.com/Agent-Field/SWE-AF/blob/main/ARCHITECTURE.md) — Comprehensive architecture documentation covering eight nested control loops and role definitions, as of April 2026 [EXTRACTED]
-- [SWE-AF Deployment Guide](https://github.com/Agent-Field/SWE-AF/blob/main/docs/DEPLOYMENT.md) — Production deployment and operational guidance, as of April 2026 [EXTRACTED]
+- [SWE-AF Documentation](https://github.com/Agent-Field/SWE-AF/tree/main/docs) — Comprehensive architecture and deployment documentation covering eight nested control loops and role definitions, as of April 2026 [EXTRACTED]
+- [SWE-AF README.md](https://github.com/Agent-Field/SWE-AF/blob/main/README.md) — Project overview with installation and deployment guidance, as of April 2026 [EXTRACTED]
 - [SWE-AF PR #179 Benchmark](https://github.com/Agent-Field/SWE-AF/pull/179) — Real-world benchmark: 10 issues, 217 tests passing, 34/34 acceptance criteria met, 79 agent invocations, $19.23 cost using Haiku models [EXTRACTED]
 - [AgentField.ai Homepage](https://agentfield.ai) — SWE-AF project homepage and community resources, as of April 2026 [EXTRACTED]
 
