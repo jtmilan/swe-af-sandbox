@@ -632,7 +632,7 @@ PR #179 baseline metrics suggest these thresholds are **not currently met** [INF
 
 ## Verdict
 
-**Adopt SWE-AF as the primary orchestration framework for your engineering team.** SWE-AF's 22+ specialized roles [EXTRACTED], three-loop failure recovery [EXTRACTED], and per-role Claude integration [EXTRACTED] decisively outweigh Archon's inference-optimization strengths, which are orthogonal to multi-role team orchestration [INFERRED <0.88>]. Start with SWE-AF alone; measure Reviewer escalation rate (<20% target, alert >30%) and QA test failure rate (<15% target, alert >20%) over 2–3 months; revisit Archon's Coder ensemble coupling if escalation metrics cross thresholds.
+**Adopt SWE-AF as the primary orchestration framework for your engineering team.** SWE-AF's 22+ specialized roles [EXTRACTED], three-loop failure recovery [EXTRACTED], and per-role Claude integration [EXTRACTED] decisively outweigh Archon's inference-optimization strengths (valuable but orthogonal to team orchestration) [INFERRED <0.88>]; measure Reviewer escalation and QA test failure rates over 2–3 months, and if escalation >30% or QA failure >20%, revisit Archon's Coder ensemble—otherwise, SWE-AF's native recovery loops are sufficient [EXTRACTED].
 
 ### Hybrid Integration Path (If Metrics Indicate Need)
 
