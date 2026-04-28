@@ -399,6 +399,18 @@ This axis grounds the verdict in the team's operational context: engineering aut
 
 ---
 
+## Trade-Off Axes Summary Table
+
+| Axis | Archon Score/Characteristics | SWE-AF Score/Characteristics | Winner | Confidence |
+|------|------|------|------|------|
+| Multi-Role Team Simulation Completeness | 0 specialized roles; component-based inference optimization [EXTRACTED] | 22+ specialized roles (PM, Architect, Coder, Reviewer, QA, Merger, Verifier, Synthesizer); role-based orchestration [EXTRACTED] | SWE-AF | [EXTRACTED] |
+| Execution Parallelism and Concurrency Model | Sequential layer pipeline; single-task focus; no cross-task parallelism [EXTRACTED] | DAG-based with per-level asyncio.gather concurrency; isolated git worktrees per issue [EXTRACTED] | SWE-AF | [EXTRACTED] |
+| Failure Recovery and Durable Execution | Single-shot execution; no explicit checkpointing; full pipeline restart on failure [INFERRED <0.85>] | Three nested control loops with checkpointing at phase boundaries; resume_build() enables resumption from failure point [EXTRACTED] | SWE-AF | [EXTRACTED] |
+| Claude-Native Integration and Model Flexibility | Multi-provider framework-level configuration; model agnosticism; no per-role specialization [EXTRACTED] | Per-role model assignment; native claude_code runtime; DID/VC governance; cost optimization at role level [EXTRACTED] | SWE-AF | [EXTRACTED] |
+| Documentation Quality and Community Adoption | Research-first positioning (ArXiv paper, Colab examples); academic credibility; 199 stars; 25 forks [EXTRACTED] | Production-oriented documentation (ARCHITECTURE.md, deployment guides); real PR benchmarks (#179); 725 stars; 121 forks [EXTRACTED] | SWE-AF | [INFERRED <0.80>] |
+
+---
+
 ## Sources
 
 ### Archon Framework Sources
