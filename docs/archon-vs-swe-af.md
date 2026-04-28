@@ -630,19 +630,9 @@ PR #179 baseline metrics suggest these thresholds are **not currently met** [INF
 
 ---
 
-## Verdict and Recommendation
+## Verdict
 
-### Conclusion
-
-For an engineering team committed to a Claude-native stack with an SWE-AF fan-out planner already in place, the data-driven recommendation is clear:
-
-**Primary Recommendation: Use SWE-AF alone as the baseline autonomous engineering team framework.** SWE-AF decisively wins on four of five trade-off axes:
-1. **Multi-role team simulation**: SWE-AF has 22+ specialized roles (PM, Architect, Coder, Reviewer, QA, Merger, Verifier, Synthesizer); Archon has 0 roles [EXTRACTED]
-2. **Failure recovery and durable execution**: SWE-AF has three nested recovery loops with checkpointing; Archon has single-shot execution with no resumption [EXTRACTED]
-3. **Parallelism for team workloads**: SWE-AF's DAG model with per-level asyncio.gather enables parallel multi-issue processing; Archon's sequential pipeline optimizes single-task latency [EXTRACTED]
-4. **Claude-native integration**: SWE-AF's per-role model assignment (Haiku → Sonnet → Opus) provides proven cost efficiency ($1.92/issue in PR #179); Archon's multi-provider flexibility sacrifices Claude-specific optimization [EXTRACTED]
-
-**Archon's strength (not a weakness)** is inference-time optimization for latency-sensitive single tasks. This is not the stated use case. If the team needs to optimize a single critical task (e.g., code verification in a CI/CD pipeline), Archon's sequential ensemble pipeline could be deployed independently of SWE-AF.
+**Adopt SWE-AF as the primary orchestration framework for your engineering team.** SWE-AF's 22+ specialized roles [EXTRACTED], three-loop failure recovery [EXTRACTED], and per-role Claude integration [EXTRACTED] decisively outweigh Archon's inference-optimization strengths, which are orthogonal to multi-role team orchestration [INFERRED <0.88>]. Start with SWE-AF alone; measure Reviewer escalation rate (<20% target, alert >30%) and QA test failure rate (<15% target, alert >20%) over 2–3 months; revisit Archon's Coder ensemble coupling if escalation metrics cross thresholds.
 
 ### Hybrid Integration Path (If Metrics Indicate Need)
 
