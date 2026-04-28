@@ -268,6 +268,90 @@ For complex systems in production environments:
 
 ---
 
+### Axis 4: Multi-Role Team Simulation Completeness
+
+#### Archon's Approach: Component-Based Optimization Without Team Roles
+
+Archon is fundamentally designed as an **inference-time optimization framework, not a team orchestrator** [EXTRACTED]. The architecture is characterized by:
+
+- **0 Specialized Roles**: Archon defines zero specialized team roles (no PM, Architect, Coder, Reviewer, QA, Merger, Verifier, or Synthesizer) [EXTRACTED]
+- **Component-Based Model**: Functional specialization is embedded in inference components (Generator, Critic, Ranker, Fuser, Verifier) rather than in orchestrated team agents [EXTRACTED]
+- **Single-Task Optimization Focus**: All components operate on a single task instance to improve output quality, not to distribute work across a team or engineering workflow [EXTRACTED]
+- **No Team Coordination**: No mechanisms for role-based responsibility assignment, cross-component communication patterns, or workflow orchestration across specialized team functions [EXTRACTED]
+- **Use-Case Alignment**: Archon excels at optimizing a single inference task through iterative refinement (e.g., "generate and refine code output"), not at simulating an engineering team with multiple specialized roles (e.g., "PM defines requirements, Architect designs, Coder implements, Reviewer validates") [INFERRED <0.92>]
+
+**Architectural Limitation**: Archon cannot be configured into a multi-role team simulator because its component model is fundamentally incompatible with role-based orchestration. You cannot add a PM component or an Architect component—the framework has no concept of role-based routing, responsibility distribution, or cross-role workflows [EXTRACTED].
+
+#### SWE-AF's Approach: Native Multi-Role Team with 22+ Specialized Agents
+
+SWE-AF is explicitly designed as an **autonomous engineering team framework with native multi-role orchestration** [EXTRACTED]. The architecture is characterized by:
+
+- **22+ Specialized Roles**: SWE-AF defines 22+ distinct specialized roles distributed across planning, execution, review, governance, and escalation phases [EXTRACTED]
+- **Named Roles with Explicit Responsibilities**: Key roles include:
+  - **Planning Phase**: Product Manager (requirements synthesis, user stories), Architect (technical design, system decomposition), Planner (task breakdown)
+  - **Execution Phase**: Coder (implementation, code generation), QA (test generation and execution), Executor (workflow orchestration)
+  - **Review Phase**: Reviewer (semantic code review, quality assessment), Semantic Merger (conflict resolution, integration), Integration Verifier (acceptance criteria validation)
+  - **Governance & Escalation**: Verifier (final approval gating), Issue Advisor (recovery coordination), Synthesizer (failure pattern learning), Replanner (DAG restructuring), Recovery Agent (model escalation)
+  - **Orchestration**: Fan-out Planner, Level Orchestrator, Worktree Manager, Checkpoint Manager
+- **Role-Based Routing**: Issue workflow routes through agents based on phase and role requirements, not fixed pipeline order [EXTRACTED]
+- **Responsibility Distribution**: Each role has explicit, documented responsibilities mapped to engineering workflow phases (planning → execution → review → governance → adaptation) [EXTRACTED]
+- **Cross-Role Communication**: Agents coordinate through semantic interfaces (e.g., Reviewer provides feedback to Coder, Synthesizer analyzes failure patterns across escalation loops) [EXTRACTED]
+- **Use-Case Alignment**: SWE-AF directly simulates a real engineering team where different specialists handle different phases of work—exactly the stated use case for multi-role team simulation [EXTRACTED]
+
+**Architectural Fit**: SWE-AF is purpose-built for multi-role team simulation. Every core engineering role (PM, Architect, Coder, Reviewer, QA, Merger, Verifier, Synthesizer) has a native agent with explicit responsibilities. This is not a configuration option; it is the core architecture [EXTRACTED].
+
+#### Role Coverage Verification
+
+See **Role Coverage Matrix above** for detailed comparison. Summary:
+
+| Aspect | Archon | SWE-AF | Gap |
+|--------|--------|--------|-----|
+| **PM Role** | None [EXTRACTED] | Native [EXTRACTED] | Archon has no PM; SWE-AF has explicit PM agent |
+| **Architect Role** | None [EXTRACTED] | Native [EXTRACTED] | Archon has no Architect; SWE-AF has explicit Architect agent |
+| **Coder Role** | None [EXTRACTED] | Native [EXTRACTED] | Archon has no Coder; SWE-AF has explicit Coder agent |
+| **Reviewer Role** | None [EXTRACTED] | Native [EXTRACTED] | Archon has no Reviewer; SWE-AF has explicit Reviewer agent |
+| **QA/Test Engineer** | None [EXTRACTED] | Native [EXTRACTED] | Archon has no QA; SWE-AF has explicit QA agent |
+| **Merger Role** | None [EXTRACTED] | Native [EXTRACTED] | Archon has no Merger; SWE-AF has explicit Merger agent |
+| **Verifier Role** | None [EXTRACTED] | Native [EXTRACTED] | Archon has no Verifier for acceptance criteria; SWE-AF has explicit Verifier agent |
+| **Synthesizer Role** | None [EXTRACTED] | Native [EXTRACTED] | Archon has no failure synthesis; SWE-AF has explicit Synthesizer agent |
+| **Total Roles** | 0 [EXTRACTED] | 22+ [EXTRACTED] | Categorical mismatch |
+
+#### Architectural Mismatch Analysis
+
+The difference between Archon and SWE-AF on this axis is **categorical, not quantitative** [INFERRED <0.95>]:
+
+- **Archon**: Optimization framework solving the problem "How do we refine a single inference output?" via component ensembles
+- **SWE-AF**: Orchestration framework solving the problem "How do we coordinate a team of specialists to build software?" via role-based agents
+
+These are fundamentally different architectural problems. Archon cannot be extended, configured, or adapted to simulate a multi-role team because it lacks the foundational concept of role-based responsibility distribution [EXTRACTED].
+
+#### Confidence Assessment
+
+This is an **unambiguous winner** [INFERRED <0.95>]. The winner is not context-dependent because:
+
+1. **Use-case definition is explicit**: The stated requirement is "simulate a multi-role engineering team (PM, architect, coder, reviewer)" — this is not a flexible goal that could favor Archon under different interpretations [EXTRACTED]
+2. **Architectural incompatibility is categorical**: Archon's component model and SWE-AF's role model are orthogonal. You cannot add roles to Archon through configuration, extension, or workarounds [EXTRACTED]
+3. **SWE-AF is purpose-built**: SWE-AF's entire architecture (22+ roles, phase-based routing, escalation loops, governance gates) is designed specifically for multi-role team simulation [EXTRACTED]
+4. **No trade-off exists**: Unlike Axes 1 (throughput vs. latency) or 2 (Claude-native vs. multi-provider), there is no trade-off here. SWE-AF simply has what the use case requires; Archon does not [INFERRED <0.90>]
+
+#### Winner Declaration
+
+**Winner**: **SWE-AF by decisive margin** [EXTRACTED]
+
+**Rationale**:
+
+- **For multi-role team simulation**: SWE-AF wins decisively and unambiguously because the entire framework is architected around role-based orchestration with 22+ specialized agents (PM, Architect, Coder, Reviewer, QA, Merger, Verifier, Synthesizer, and 14+ escalation/orchestration roles) [EXTRACTED]
+- **Core use-case match**: This axis directly addresses the stated requirement. SWE-AF matches the use case exactly; Archon does not match the use case at all [EXTRACTED]
+- **Categorical mismatch**: Archon is an inference-optimization component framework (0 roles, component-based); SWE-AF is a multi-role orchestration framework (22+ roles, role-based). This is not a configurable difference or a matter of degrees—it is a fundamental architectural mismatch [INFERRED <0.92>]
+- **No context dependency**: Unlike other axes (parallelism, Claude integration), this winner does not depend on context, team preferences, or use-case variation. Any requirement for multi-role team simulation automatically selects SWE-AF [EXTRACTED]
+
+**Why SWE-AF Is the Only Viable Choice**:
+1. Archon cannot orchestrate multiple specialized roles (0 roles defined, component-based design prevents role extension) [EXTRACTED]
+2. SWE-AF is built from the ground up with role-based architecture and explicit agent definitions [EXTRACTED]
+3. For a team simulation, role-based orchestration is non-optional, not a luxury feature [INFERRED <0.90>]
+
+---
+
 ### Axis 5: Documentation Quality and Community Adoption
 
 #### Archon's Documentation Strategy: Research-First Positioning
