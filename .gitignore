@@ -1,0 +1,49 @@
+# Worktrees
+.worktrees/
+
+# Pipeline artifacts
+.artifacts/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Go
+/bin/
+/pkg/
+go.sum
+
+# Rust
+/target/
+Cargo.lock
+
+# Build outputs
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe

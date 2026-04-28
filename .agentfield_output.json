@@ -1,0 +1,65 @@
+{
+  "validated_description": "Produce a decision brief comparing Archon (inference-time optimization framework) and SWE-AF (autonomous engineering team orchestration) for simulating a multi-role engineering team (PM, architect, coder, reviewer, QA, merger, verifier) on a Claude-native stack with SWE fan-out planner already running. Deliverable: single markdown document at docs/archon-vs-swe-af.md containing framework fingerprints (stars, forks, last commit, license, differentiator, trade-off cost), role coverage matrix, 3-5 trade-off axes with explicit winner per axis, hybrid-path recommendations grounded in realistic coupling patterns, sources with links, and one-paragraph verdict recommending which to pick. All claims tagged EXTRACTED, INFERRED <confidence 0.4-0.95>, or AMBIGUOUS. Output structured as GitHub-flavored Markdown with binary acceptance criteria verifiable by shell commands.",
+  "acceptance_criteria": [
+    "File docs/archon-vs-swe-af.md exists and contains >= 1500 words with >= 8 section headers (verified via: test -f docs/archon-vs-swe-af.md && wc -w docs/archon-vs-swe-af.md && grep -E '^## |^### ' docs/archon-vs-swe-af.md | wc -l)",
+    "Framework fingerprints table present with both Archon (199 stars) and SWE-AF (725 stars) rows including Last Commit, License, Differentiator, Trade-off Cost columns (verified via: grep -E 'Archon.*199|SWE-AF.*725' docs/archon-vs-swe-af.md)",
+    "Role coverage matrix with >= 8 rows (PM, Architect, Coder, Reviewer, QA, Merger, Verifier, Synthesizer) and columns for Archon coverage, SWE-AF coverage, Coverage Level (verified via: grep -c '^|.*\\(PM\\|Architect\\|Coder\\|Reviewer\\|QA\\|Merger\\|Verifier\\|Synthesizer\\)' docs/archon-vs-swe-af.md >= 8)",
+    "At least 3 distinct trade-off axes defined (e.g., Parallelism, Role Simulation Completeness, Failure Recovery, Cost, Integration Complexity) each with: axis name, Archon score, SWE-AF score, winner declaration (verified via: grep -E '^### .*Axis|^## .*Trade' docs/archon-vs-swe-af.md | wc -l >= 3 && grep '\\*\\*Winner\\*\\*:' docs/archon-vs-swe-af.md | wc -l >= 3)",
+    "All factual claims tagged with provenance marker: [EXTRACTED], [INFERRED <0.4-0.95>], or [AMBIGUOUS] with consistent formatting throughout (verified via: grep -E '\\[EXTRACTED\\]|\\[INFERRED' docs/archon-vs-swe-af.md | wc -l >= 15)",
+    "Hybrid-path recommendations section (NICE-TO-HAVE) if included must describe realistic Archon + SWE-AF coupling patterns grounded in specific architectural patterns, not generic statements (verified via: grep -i 'hybrid\\|coexist\\|coupling' docs/archon-vs-swe-af.md returns specific patterns with [EXTRACTED] or [INFERRED] tags)",
+    "Sources section titled '## Sources' with >= 6 markdown links in format '- [Title](https://...)' all with https:// scheme (verified via: grep '^## Sources' docs/archon-vs-swe-af.md && grep '^- \\[.*\\](https://' docs/archon-vs-swe-af.md | wc -l >= 6)",
+    "One-paragraph verdict section (## Verdict or ## Recommendation) that: (a) answers which framework to pick with explicit recommendation, (b) cites at least 2 trade-off axes from earlier sections, (c) grounds rationale in comparison data not hedging (verified via: grep -A 5 '^## Verdict\\|^## Recommendation' docs/archon-vs-swe-af.md && grep 'Archon\\|SWE-AF' confirms explicit recommendation, not 'both could work')",
+    "Framework differentiators accurately extracted: Archon as 'inference-time optimization (ensemble, critic, ranker)' and SWE-AF as 'autonomous engineering team (22+ roles, DAG orchestration)' per official GitHub docs (verified via: grep -i 'inference\\|ensemble\\|critic\\|ranker' docs/archon-vs-swe-af.md | grep -i archon && grep -i 'role\\|orchestr\\|dag' docs/archon-vs-swe-af.md | grep -i swe-af)",
+    "All GitHub repository links include correct commit dates/hashes: Archon last commit March 7 2025 [EXTRACTED], SWE-AF last commit April 13 2026 [EXTRACTED] (verified via: grep -i 'march 7.*2025' docs/archon-vs-swe-af.md && grep -i 'april 13.*2026' docs/archon-vs-swe-af.md)",
+    "Role coverage designations consistent across matrix: use only 'None', 'Implicit', 'Explicit', 'Native' as coverage levels with no ambiguous terms (verified via: grep -E '(None|Implicit|Explicit|Native)' docs/archon-vs-swe-af.md | grep -v -E '(None|Implicit|Explicit|Native)' returns empty)"
+  ],
+  "must_have": [
+    "Framework fingerprints table: 2 rows (Archon, SWE-AF) with columns for Stars, Forks, Last Commit, License, Differentiator, Trade-off Cost",
+    "Role coverage matrix: >= 8 rows (PM, Architect, Coder, Reviewer, QA, Merger, Verifier, Synthesizer) with coverage level designations (None/Implicit/Explicit/Native) for each framework",
+    "Trade-off axes comparison: minimum 3 axes with explicit winner per axis, grounded in extracted framework data",
+    "Comprehensive sources section: >= 6 verified https:// links to GitHub repos, documentation, papers, benchmarks",
+    "One-paragraph verdict: explicit recommendation (not hedged) answering 'which to pick and why' with reference to 2+ trade-off axes",
+    "Claim tagging: every substantive claim marked [EXTRACTED], [INFERRED <confidence>], or [AMBIGUOUS] with consistent formatting",
+    "File location: docs/archon-vs-swe-af.md in repository root with valid GFM formatting",
+    "Accuracy: framework differentiators, star counts, dates, and role coverage aligned with official sources (not speculation)"
+  ],
+  "nice_to_have": [
+    "Hybrid-path recommendations: realistic patterns for Archon + SWE-AF coexistence grounded in specific architectural coupling (inference optimization layer integrated into SWE-AF planning/execution phases)",
+    "Extended trade-off axes: 4-5 axes instead of minimum 3 (e.g., Parallelism, Role Completeness, Failure Recovery, Cost, Integration Complexity, Documentation Quality, Community Adoption)",
+    "Detailed cost-benefit table: quantifies trade-off impact (e.g., '+79 LLM calls per PR' vs '+22 specialized roles' vs '+parallel execution')",
+    "Deployment complexity comparison: how hard to integrate Archon vs SWE-AF into Claude-native stack",
+    "Decision tree for different use cases: 'If you value X, choose Y' mapping for different engineering team profiles",
+    "Diagram or flowchart: visual comparison of control loops (SWE-AF's 8-level escalation vs Archon's layer pipeline) if markdown rendering allows"
+  ],
+  "out_of_scope": [
+    "Implementation guides for either Archon or SWE-AF (what/how, not recommendation)",
+    "Direct performance benchmarks under identical workloads (data not available for both frameworks)",
+    "Third-party framework comparisons beyond Archon vs SWE-AF (e.g., including AutoGen, LangChain, etc.)",
+    "Code examples, sample configurations, or deployment walkthroughs",
+    "Speculation about future roadmaps, unreleased features, or architectural direction changes",
+    "Reverse-engineering unstated design decisions or internal trade-off rationale",
+    "Recommendations on unrelated infrastructure (database, CI/CD, monitoring systems) that might use these frameworks",
+    "Business considerations (vendor lock-in costs, licensing compliance, SaaS vs self-hosted pricing) unless they directly impact technical capability",
+    "Detailed governance/DID/VC technical deep-dive (SWE-AF's cryptographic attestation mentioned but not explained in detail)"
+  ],
+  "assumptions": [
+    "Research completeness: Public GitHub repositories, official documentation, published papers, and README files provide sufficient ground truth. Private repos, internal design decisions, and proprietary performance data are not accessible; gaps marked AMBIGUOUS. [Core assumption for research validity]",
+    "Framework purpose clarity: Archon characterized as inference-time optimization framework (based on stated 'Modular framework for combining different inference-time techniques'), SWE-AF as engineering-team orchestration framework (based on 'One API call → full engineering team → shipped code'). This characterization is definitive and not reinterpreted. [Core assumption for comparative structure]",
+    "Claude-native context: 'Claude-native stack' indicates team comfortable with Claude (Haiku/Sonnet/Opus) and prioritizes tighter integration with Claude's native features. Non-Claude models (OpenAI, Together, Groq) are secondary. Verdict weighting slightly favors Claude-centric approaches. [Influences verdict scoring]",
+    "SWE fan-out planner baseline: Team already runs SWE-AF's planning infrastructure. Decision is additive ('should we layer Archon on top?') not replacive ('should we rip out SWE-AF?'). Hybrid recommendations assume SWE-AF remains the primary orchestration layer. [Frames hybrid path viability]",
+    "Role-based engineering model: Team values specialized roles (PM, Architect, Coder, QA, Reviewer) as canonical model for multi-agent coordination. Role coverage is weighted metric in trade-off analysis. [Influences architecture fit scoring]",
+    "Claim provenance discipline: All factual claims verified from GitHub repos, official docs, or cited examples. Claims without verifiable source marked AMBIGUOUS. Confidence range for INFERRED claims: 0.4-0.95 (< 0.4 = too speculative, > 0.95 = approaching certainty). [Ensures rigor in research]",
+    "Decision maker technical context: This brief targets engineering teams making build-system architectural choices, not finance/procurement teams. Business considerations secondary unless they block technical implementation. [Frames scope boundaries]",
+    "No temporal forecasting: Roadmaps, planned releases, and future feature announcements are out of scope. Comparison based on current state (March 2025 for Archon, April 2026 for SWE-AF). [Prevents speculation]",
+    "Link availability: All GitHub, paper, and documentation links are stable as of document creation date (April 28, 2026). Transient network failures during spot-checking don't invalidate links if most return 200/301 responses. [Practical acceptance of minor network variance]"
+  ],
+  "risks": [
+    "Risk: Incomplete research on Archon's hidden capabilities or undocumented patterns. | Impact: Comparison may understate Archon's suitability. | Likelihood: Medium <0.5> | Mitigation: Tag all architectural inferences as [INFERRED <confidence>], list explicit data gaps, recommend re-evaluation if new capabilities surface.",
+    "Risk: SWE-AF rapid evolution outpaces documentation. | Impact: Claims may be outdated within weeks. | Likelihood: High <0.7> (framework created Feb 2026, actively evolving) | Mitigation: Use latest main branch commits, link to specific commit hashes, include snapshot date in document, recommend quarterly re-review.",
+    "Risk: No direct performance benchmarks available (Archon tested on MT Bench, SWE-AF on PR #179). | Impact: Cannot claim one is 'faster' or 'cheaper' in absolute terms. | Likelihood: High <0.9> | Mitigation: Frame comparisons as structural (roles, parallelism, recovery patterns) not quantitative; cite only available metrics without extrapolation.",
+    "Risk: Hybrid path (Archon + SWE-AF) may be technically infeasible due to API mismatch or orchestration conflicts. | Impact: Recommendations ignored as impractical. | Likelihood: Medium <0.6> | Mitigation: Ground hybrid recommendations only in existing architectural patterns (SWE-AF layers, Archon inference operators); mark speculative coupling as [INFERRED <0.5>].",
+    "Risk: Verdict appears biased toward SWE-AF due to 'engineering team' framing. | Impact: Perception of conflict of interest if SWE-AF aligns better with stated use case. | Likelihood: Medium <0.5> | Mitigation: Explicitly acknowledge SWE-AF's superior fit for stated role-based use case; highlight Archon's genuine strengths in inference optimization; include decision-tree rationale showing when Archon would be preferred.",
+    "Risk: Claim tagging consistency breakdown under pressure (tagger switches from [INFERRED <0.7>] to [INFERRED] without confidence). | Impact: Reader cannot assess reliability of claims. | Likelihood: High <0.8> | Mitigation: Pre-draft all claims with template format; use automated grep validation that all [INFERRED] must include <N> confidence number.",
+    "Risk: Link rot: GitHub commits/branches deleted, papers become paywalled, docs move. | Impact: Sources become invalid. | Likelihood: Low <0.2> (links are to stable repos as of April 2026) | Mitigation: Include GitHub commit hashes in links, cite publication DOIs for papers, note snapshot date."
+  ]
+}
