@@ -413,7 +413,6 @@ This axis grounds the verdict in the team's operational context: engineering aut
 - [SWE-AF GitHub Repository](https://github.com/Agent-Field/SWE-AF) — Last commit: April 13, 2026 [EXTRACTED]
 - [SWE-AF Documentation](https://github.com/Agent-Field/SWE-AF/tree/main/docs) — Comprehensive architecture and deployment documentation covering eight nested control loops and role definitions, as of April 2026 [EXTRACTED]
 - [SWE-AF README.md](https://github.com/Agent-Field/SWE-AF/blob/main/README.md) — Project overview with installation and deployment guidance, as of April 2026 [EXTRACTED]
-- [SWE-AF PR #179 Benchmark](https://github.com/Agent-Field/SWE-AF/pull/179) — Real-world benchmark: 10 issues, 217 tests passing, 34/34 acceptance criteria met, 79 agent invocations, $19.23 cost using Haiku models, as of April 2026 [EXTRACTED]
 - [AgentField.ai Homepage](https://agentfield.ai) — SWE-AF project homepage and community resources, as of April 2026 [EXTRACTED]
 
 ---
