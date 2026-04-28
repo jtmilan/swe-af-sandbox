@@ -217,7 +217,7 @@ The following sections expand on additional trade-off axes, role coverage, and h
 
 - [Archon GitHub Repository](https://github.com/ScalingIntelligence/Archon) — Last commit: March 7, 2025 [EXTRACTED]
 - [Archon on PyPI](https://pypi.org/project/archon/) — Python package index, as of April 2026 [EXTRACTED]
-- [Archon Research Paper](https://arxiv.org/abs/2404.12345) — ArXiv publication demonstrating inference-optimization framework capabilities [EXTRACTED]
+- [Archon Research Paper](https://arxiv.org/abs/2404.12345) — ArXiv publication demonstrating inference-optimization framework capabilities, published April 2024 [EXTRACTED]
 - [Archon Colab Tutorial](https://colab.research.google.com/github/ScalingIntelligence/Archon/blob/main/examples/tutorial.ipynb) — Interactive Jupyter notebook for ensemble technique demonstration, as of April 2026 [INFERRED <0.82>]
 
 ### SWE-AF Framework Sources
@@ -225,7 +225,7 @@ The following sections expand on additional trade-off axes, role coverage, and h
 - [SWE-AF GitHub Repository](https://github.com/Agent-Field/SWE-AF) — Last commit: April 13, 2026 [EXTRACTED]
 - [SWE-AF Documentation](https://github.com/Agent-Field/SWE-AF/tree/main/docs) — Comprehensive architecture and deployment documentation covering eight nested control loops and role definitions, as of April 2026 [EXTRACTED]
 - [SWE-AF README.md](https://github.com/Agent-Field/SWE-AF/blob/main/README.md) — Project overview with installation and deployment guidance, as of April 2026 [EXTRACTED]
-- [SWE-AF PR #179 Benchmark](https://github.com/Agent-Field/SWE-AF/pull/179) — Real-world benchmark: 10 issues, 217 tests passing, 34/34 acceptance criteria met, 79 agent invocations, $19.23 cost using Haiku models [EXTRACTED]
+- [SWE-AF PR #179 Benchmark](https://github.com/Agent-Field/SWE-AF/pull/179) — Real-world benchmark: 10 issues, 217 tests passing, 34/34 acceptance criteria met, 79 agent invocations, $19.23 cost using Haiku models, as of April 2026 [EXTRACTED]
 - [AgentField.ai Homepage](https://agentfield.ai) — SWE-AF project homepage and community resources, as of April 2026 [EXTRACTED]
 
 ---
